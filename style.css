@@ -1,0 +1,1004 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Fredoka:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Fredoka', 'Poppins', sans-serif;
+    background: linear-gradient(-45deg, #ff9a9e, #fecfef, #ffeaa7, #fab1a0, #fd79a8);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    color: #2d3748;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    position: relative;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* Animasi background gradient */
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Floating hearts background */
+body::before {
+    content: '💕 💗 💖 💝 💓 🌸 🦋 🎀 ✨ 🌺';
+    position: fixed;
+    top: -100px;
+    left: 0;
+    width: 100%;
+    height: 120vh;
+    font-size: 30px;
+    word-spacing: 100px;
+    line-height: 150px;
+    opacity: 0.15;
+    animation: floatingHearts 20s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+    letter-spacing: 50px;
+}
+
+@keyframes floatingHearts {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(100vh) rotate(360deg); }
+}
+
+/* Sparkles effect */
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(circle, rgba(255, 255, 255, 0.8) 1px, transparent 1px),
+        radial-gradient(circle, rgba(255, 182, 193, 0.8) 1px, transparent 1px);
+    background-size: 50px 50px, 80px 80px;
+    background-position: 0 0, 25px 25px;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.3;
+    animation: sparkle 3s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.6; }
+}
+
+.halaman {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    animation: pageSlideIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes pageSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(50px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.tersembunyi {
+    display: none;
+}
+
+/* Headings dengan efek kawaii */
+h1, h2, h3 {
+    font-family: 'Baloo 2', cursive;
+    font-weight: 800;
+    background: linear-gradient(135deg, #ff6b9d, #c44569, #f8b500, #ff6b9d);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientText 3s ease infinite, bounce 2s ease-in-out infinite;
+    text-shadow: 3px 3px 0px rgba(255, 255, 255, 0.3);
+    position: relative;
+    display: inline-block;
+}
+
+@keyframes gradientText {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+h1::before {
+    content: '✨';
+    position: absolute;
+    left: -50px;
+    animation: spin 3s linear infinite;
+}
+
+h1::after {
+    content: '✨';
+    position: absolute;
+    right: -50px;
+    animation: spin 3s linear infinite reverse;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+h2 {
+    font-size: 2.2rem;
+    margin-bottom: 30px;
+}
+
+h3 {
+    font-size: 1.7rem;
+    margin-bottom: 15px;
+}
+
+/* Buttons dengan efek kawaii */
+button {
+    background: linear-gradient(135deg, #ff6b9d 0%, #c44569 50%, #ff6b9d 100%);
+    background-size: 200% 200%;
+    color: white;
+    border: none;
+    padding: 18px 40px;
+    margin: 10px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 1.2em;
+    font-weight: 700;
+    font-family: 'Fredoka', sans-serif;
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    box-shadow: 
+        0 10px 30px rgba(255, 107, 157, 0.4),
+        inset 0 -3px 0 rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+    animation: buttonPulse 2s ease-in-out infinite;
+}
+
+@keyframes buttonPulse {
+    0%, 100% { box-shadow: 0 10px 30px rgba(255, 107, 157, 0.4); }
+    50% { box-shadow: 0 15px 40px rgba(255, 107, 157, 0.6); }
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transition: left 0.5s;
+}
+
+button:hover::before {
+    left: 100%;
+}
+
+button:hover {
+    transform: translateY(-8px) scale(1.05);
+    background-position: 100% 0;
+    box-shadow: 
+        0 20px 50px rgba(255, 107, 157, 0.6),
+        inset 0 -3px 0 rgba(0, 0, 0, 0.15);
+    animation: none;
+}
+
+button:active {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 5px 15px rgba(255, 107, 157, 0.4);
+}
+
+button i {
+    margin-right: 10px;
+    animation: iconBounce 1s ease-in-out infinite;
+}
+
+@keyframes iconBounce {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(5px); }
+}
+
+/* Forms dengan desain cute */
+#tamu-form form, #login-khusus form {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(30px);
+    border: 4px solid rgba(255, 182, 193, 0.6);
+    padding: 45px;
+    border-radius: 35px;
+    box-shadow: 
+        0 25px 50px rgba(255, 107, 157, 0.3),
+        inset 0 0 30px rgba(255, 182, 193, 0.2);
+    width: 90%;
+    max-width: 600px;
+    position: relative;
+    animation: formFloat 3s ease-in-out infinite;
+}
+
+@keyframes formFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+}
+
+/* Decorative corners */
+#tamu-form form::before, #login-khusus form::before {
+    content: '🌸';
+    position: absolute;
+    top: -20px;
+    left: -20px;
+    font-size: 40px;
+    animation: rotate 4s linear infinite;
+}
+
+#tamu-form form::after, #login-khusus form::after {
+    content: '🦋';
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    font-size: 40px;
+    animation: flutter 3s ease-in-out infinite;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes flutter {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    25% { transform: translateY(-10px) rotate(10deg); }
+    75% { transform: translateY(-10px) rotate(-10deg); }
+}
+
+label {
+    display: block;
+    text-align: left;
+    margin-bottom: 12px;
+    color: #ff6b9d;
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+label i {
+    margin-right: 8px;
+    animation: iconWiggle 1.5s ease-in-out infinite;
+}
+
+@keyframes iconWiggle {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-10deg); }
+    75% { transform: rotate(10deg); }
+}
+
+input, textarea {
+    width: 100%;
+    padding: 18px 25px;
+    margin-bottom: 25px;
+    border-radius: 25px;
+    border: 3px solid rgba(255, 182, 193, 0.5);
+    background: rgba(255, 255, 255, 0.95);
+    color: #2d3748;
+    font-size: 1.05em;
+    font-family: 'Fredoka', sans-serif;
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    box-sizing: border-box;
+    box-shadow: inset 0 2px 8px rgba(255, 182, 193, 0.2);
+}
+
+input::placeholder, textarea::placeholder {
+    color: rgba(255, 107, 157, 0.5);
+    font-style: italic;
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: #ff6b9d;
+    background: rgba(255, 255, 255, 1);
+    box-shadow: 
+        0 0 30px rgba(255, 107, 157, 0.4),
+        inset 0 2px 8px rgba(255, 182, 193, 0.3);
+    transform: translateY(-5px) scale(1.02);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 120px;
+    font-family: 'Fredoka', sans-serif;
+}
+
+/* Input file styling */
+input[type="file"] {
+    padding: 15px;
+    border: 3px dashed rgba(255, 107, 157, 0.5);
+    border-radius: 20px;
+    background: linear-gradient(135deg, rgba(255, 182, 193, 0.2), rgba(255, 240, 245, 0.3));
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+}
+
+input[type="file"]:hover {
+    border-color: #ff6b9d;
+    background: linear-gradient(135deg, rgba(255, 182, 193, 0.3), rgba(255, 240, 245, 0.4));
+    transform: scale(1.02);
+}
+
+.photo-preview {
+    position: relative;
+    margin-top: 20px;
+    text-align: center;
+    animation: photoAppear 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes photoAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.5) rotate(-10deg);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+.photo-preview img {
+    max-width: 250px;
+    max-height: 250px;
+    border-radius: 20px;
+    box-shadow: 
+        0 15px 40px rgba(255, 107, 157, 0.4),
+        0 0 0 8px rgba(255, 255, 255, 0.5),
+        0 0 0 12px rgba(255, 182, 193, 0.3);
+    animation: photoFloat 3s ease-in-out infinite;
+}
+
+@keyframes photoFloat {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(2deg); }
+}
+
+.remove-photo-btn {
+    position: absolute;
+    top: -15px;
+    right: calc(50% - 140px);
+    background: linear-gradient(135deg, #ff6b9d, #c44569);
+    border: 3px solid white;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: bold;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    box-shadow: 0 5px 15px rgba(255, 107, 157, 0.4);
+}
+
+.remove-photo-btn:hover {
+    background: linear-gradient(135deg, #c44569, #ff6b9d);
+    transform: scale(1.2) rotate(90deg);
+    box-shadow: 0 8px 25px rgba(255, 107, 157, 0.6);
+}
+
+/* Souvenir info */
+#souvenir-info {
+    margin-top: 25px;
+    padding: 30px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 240, 245, 0.95));
+    backdrop-filter: blur(20px);
+    border-radius: 30px;
+    border: 4px dashed rgba(255, 107, 157, 0.5);
+    color: #2d3748;
+    animation: souvenirPulse 2s ease-in-out infinite;
+    box-shadow: 0 15px 40px rgba(255, 107, 157, 0.3);
+}
+
+@keyframes souvenirPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+#souvenir-info h3 {
+    margin-bottom: 15px;
+}
+
+#nomor-souvenir {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #ff6b9d;
+    text-shadow: 2px 2px 0 rgba(255, 255, 255, 0.5);
+}
+
+/* Lists styling */
+#daftar-tamu, #daftar-tamu-admin {
+    list-style: none;
+    text-align: left;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(30px);
+    border: 4px solid rgba(255, 182, 193, 0.5);
+    padding: 30px;
+    border-radius: 30px;
+    max-height: 500px;
+    overflow-y: auto;
+    width: 90%;
+    max-width: 700px;
+    margin-top: 20px;
+    box-shadow: 0 20px 50px rgba(255, 107, 157, 0.3);
+}
+
+#daftar-tamu li, #daftar-tamu-admin li {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 240, 245, 0.9));
+    margin: 15px 0;
+    padding: 20px 25px;
+    border-radius: 20px;
+    border-left: 6px solid #ff6b9d;
+    border-right: 6px solid rgba(255, 182, 193, 0.5);
+    color: #2d3748;
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    box-shadow: 0 5px 15px rgba(255, 107, 157, 0.2);
+    animation: listItemAppear 0.5s ease-out backwards;
+}
+
+@keyframes listItemAppear {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+#daftar-tamu li:nth-child(1), #daftar-tamu-admin li:nth-child(1) { animation-delay: 0.1s; }
+#daftar-tamu li:nth-child(2), #daftar-tamu-admin li:nth-child(2) { animation-delay: 0.2s; }
+#daftar-tamu li:nth-child(3), #daftar-tamu-admin li:nth-child(3) { animation-delay: 0.3s; }
+#daftar-tamu li:nth-child(4), #daftar-tamu-admin li:nth-child(4) { animation-delay: 0.4s; }
+#daftar-tamu li:nth-child(5), #daftar-tamu-admin li:nth-child(5) { animation-delay: 0.5s; }
+
+#daftar-tamu li:hover, #daftar-tamu-admin li:hover {
+    background: linear-gradient(135deg, rgba(255, 240, 245, 1), rgba(255, 255, 255, 1));
+    transform: translateX(15px) scale(1.03);
+    border-left-color: #c44569;
+    box-shadow: 0 10px 30px rgba(255, 107, 157, 0.4);
+}
+
+/* Custom scrollbar */
+#daftar-tamu::-webkit-scrollbar, #daftar-tamu-admin::-webkit-scrollbar {
+    width: 12px;
+}
+
+#daftar-tamu::-webkit-scrollbar-track, #daftar-tamu-admin::-webkit-scrollbar-track {
+    background: rgba(255, 182, 193, 0.2);
+    border-radius: 10px;
+}
+
+#daftar-tamu::-webkit-scrollbar-thumb, #daftar-tamu-admin::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #ff6b9d, #c44569);
+    border-radius: 10px;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+}
+
+#daftar-tamu::-webkit-scrollbar-thumb:hover, #daftar-tamu-admin::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #c44569, #ff6b9d);
+}
+
+.tamu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.tamu-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.tamu-info strong {
+    color: #ff6b9d;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.tamu-info em {
+    color: #4a5568;
+    font-style: italic;
+}
+
+.tamu-info small {
+    color: #718096;
+    font-size: 0.9rem;
+}
+
+.tamu-foto {
+    flex-shrink: 0;
+}
+
+.tamu-foto img {
+    border: 4px solid rgba(255, 182, 193, 0.5);
+    transition: all 0.3s ease;
+}
+
+.tamu-foto img:hover {
+    transform: scale(1.1) rotate(5deg);
+    border-color: #ff6b9d;
+    box-shadow: 0 10px 30px rgba(255, 107, 157, 0.4);
+}
+
+/* Admin buttons */
+.tamu-aksi {
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.admin-btn {
+    background: linear-gradient(135deg, #4CAF50, #45a049);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    margin: 0;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.95em;
+    font-weight: 700;
+    font-family: 'Fredoka', sans-serif;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+}
+
+.admin-btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 10px 25px rgba(76, 175, 80, 0.5);
+}
+
+.admin-btn.danger {
+    background: linear-gradient(135deg, #f44336, #d32f2f);
+    box-shadow: 0 5px 15px rgba(244, 67, 54, 0.3);
+}
+
+.admin-btn.danger:hover {
+    box-shadow: 0 10px 25px rgba(244, 67, 54, 0.5);
+}
+
+/* Welcome container */
+.welcome-container {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto;
+    animation: welcomeBounce 1s ease-out;
+}
+
+@keyframes welcomeBounce {
+    0% {
+        opacity: 0;
+        transform: scale(0.3) rotate(-10deg);
+    }
+    50% {
+        transform: scale(1.1) rotate(5deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+.icon-container {
+    font-size: 5rem;
+    margin-bottom: 25px;
+    animation: iconFloat 3s ease-in-out infinite;
+    filter: drop-shadow(0 10px 20px rgba(255, 107, 157, 0.3));
+}
+
+@keyframes iconFloat {
+    0%, 100% { 
+        transform: translateY(0px) rotate(0deg);
+    }
+    25% {
+        transform: translateY(-20px) rotate(-5deg);
+    }
+    75% {
+        transform: translateY(-20px) rotate(5deg);
+    }
+}
+
+.icon-container i {
+    background: linear-gradient(135deg, #ff6b9d, #c44569, #f8b500);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.welcome-subtitle {
+    font-size: 1.3rem;
+    color: #4a5568;
+    margin-bottom: 35px;
+    text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
+    font-weight: 600;
+}
+
+/* Role buttons */
+.role-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 450px;
+    margin: 0 auto;
+}
+
+.role-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 25px 40px;
+    font-size: 1.2rem;
+    min-height: 70px;
+    box-shadow: 
+        0 10px 30px rgba(255, 107, 157, 0.4),
+        inset 0 -4px 0 rgba(0, 0, 0, 0.1);
+}
+
+.role-btn i {
+    font-size: 2rem;
+}
+
+.input-group {
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+.error-message {
+    color: #c44569;
+    background: linear-gradient(135deg, rgba(254, 178, 178, 0.4), rgba(255, 182, 193, 0.3));
+    padding: 15px 20px;
+    border-radius: 20px;
+    border: 3px solid rgba(196, 69, 105, 0.4);
+    margin: 20px 0;
+    font-weight: 600;
+    animation: errorShake 0.5s ease;
+}
+
+@keyframes errorShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+}
+
+.back-btn {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.8), rgba(255, 240, 245, 0.8));
+    border: 3px solid rgba(255, 107, 157, 0.5);
+    color: #ff6b9d;
+    margin-top: 20px;
+    font-weight: 700;
+}
+
+.back-btn:hover {
+    background: linear-gradient(135deg, rgba(255, 240, 245, 1), rgba(255, 255, 255, 1));
+    color: #c44569;
+    border-color: #ff6b9d;
+}
+
+/* Thank you page */
+.thank-you-container {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+    animation: thankYouAppear 1s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes thankYouAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.5) rotate(-20deg);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+.thank-you-message {
+    font-size: 1.2rem;
+    color: #4a5568;
+    margin-bottom: 35px;
+    font-weight: 600;
+}
+
+.floating-hearts {
+    position: relative;
+    height: 150px;
+    margin-top: 40px;
+}
+
+.floating-hearts i {
+    position: absolute;
+    font-size: 3rem;
+    animation: heartFloat 3s ease-in-out infinite;
+    filter: drop-shadow(0 5px 15px rgba(255, 107, 157, 0.4));
+}
+
+.floating-hearts i:nth-child(1) {
+    left: 10%;
+    color: #ff6b9d;
+    animation-delay: 0s;
+}
+
+.floating-hearts i:nth-child(2) {
+    left: 45%;
+    color: #c44569;
+    animation-delay: 1s;
+}
+
+.floating-hearts i:nth-child(3) {
+    right: 10%;
+    color: #f8b500;
+    animation-delay: 2s;
+}
+
+@keyframes heartFloat {
+    0%, 100% { 
+        transform: translateY(0px) rotate(0deg) scale(1);
+    }
+    25% {
+        transform: translateY(-30px) rotate(10deg) scale(1.2);
+    }
+    50% {
+        transform: translateY(-50px) rotate(-10deg) scale(1.1);
+    }
+    75% {
+        transform: translateY(-30px) rotate(5deg) scale(1.2);
+    }
+}
+
+/* Modal foto */
+.foto-modal {
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 107, 157, 0.95);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: modalFadeIn 0.4s ease;
+}
+
+@keyframes modalFadeIn {
+    from { 
+        opacity: 0;
+        backdrop-filter: blur(0px);
+    }
+    to { 
+        opacity: 1;
+        backdrop-filter: blur(10px);
+    }
+}
+
+.foto-modal-content {
+    position: relative;
+    max-width: 90%;
+    max-height: 90%;
+    animation: modalZoomIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes modalZoomIn {
+    from { 
+        transform: scale(0.3) rotate(-10deg);
+        opacity: 0;
+    }
+    to { 
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+.foto-modal-content img {
+    max-width: 100%;
+    max-height: 80vh;
+    border-radius: 25px;
+    box-shadow: 
+        0 30px 80px rgba(0, 0, 0, 0.5),
+        0 0 0 10px rgba(255, 255, 255, 0.5),
+        0 0 0 15px rgba(255, 182, 193, 0.3);
+    animation: imageFloat 3s ease-in-out infinite;
+}
+
+@keyframes imageFloat {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(2deg); }
+}
+
+.foto-modal-close {
+    position: absolute;
+    top: -50px;
+    right: 0;
+    color: white;
+    font-size: 50px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    animation: closePulse 2s ease-in-out infinite;
+}
+
+@keyframes closePulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.foto-modal-close:hover {
+    color: #fff;
+    transform: rotate(90deg) scale(1.3);
+    text-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Admin section */
+.admin-section {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(30px);
+    border: 4px solid rgba(255, 182, 193, 0.5);
+    padding: 35px;
+    border-radius: 30px;
+    margin: 25px auto;
+    max-width: 850px;
+    box-shadow: 0 20px 50px rgba(255, 107, 157, 0.3);
+    animation: sectionSlideIn 0.6s ease-out;
+}
+
+@keyframes sectionSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.dashboard-subtitle {
+    color: #718096;
+    font-size: 1.15rem;
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+/* Loading state */
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+    position: relative;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 30px;
+    height: 30px;
+    margin: -15px 0 0 -15px;
+    border: 4px solid rgba(255, 182, 193, 0.3);
+    border-top: 4px solid #ff6b9d;
+    border-radius: 50%;
+    animation: loadingSpin 1s linear infinite;
+}
+
+@keyframes loadingSpin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    h1 { 
+        font-size: 2.2rem;
+    }
+    
+    h1::before, h1::after {
+        font-size: 1.5rem;
+        position: relative;
+        left: 0;
+        right: 0;
+        margin: 0 10px;
+    }
+    
+    h2 { font-size: 1.8rem; }
+    
+    .role-buttons {
+        max-width: 100%;
+    }
+    
+    .role-btn {
+        flex-direction: column;
+        gap: 10px;
+        padding: 20px 25px;
+    }
+    
+    #tamu-form form, #login-khusus form {
+        padding: 30px 25px;
+        margin: 10px;
+    }
+    
+    .icon-container {
+        font-size: 3.5rem;
+    }
+    
+    button {
+        padding: 15px 30px;
+        font-size: 1rem;
+    }
+    
+    .floating-hearts i {
+        font-size: 2rem;
+    }
+    
+    .tamu-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* Extra cute decorations */
+@keyframes twinkle {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+.admin-section::before {
+    content: '✨';
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 25px;
+    animation: twinkle 2s ease-in-out infinite;
+}
+
+.admin-section::after {
+    content: '💕';
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    font-size: 25px;
+    animation: twinkle 2s ease-in-out infinite 1s;
+}

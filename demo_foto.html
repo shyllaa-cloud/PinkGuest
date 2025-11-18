@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo Fitur Foto - Buku Tamu Digital</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fce4ec;
+            color: #4a148c;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .demo-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        .feature-box {
+            background: #ffe6f0;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border: 2px solid #ff80ab;
+        }
+        .screenshot {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin: 10px 0;
+        }
+        .step {
+            background: #fff;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid #ff80ab;
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-container">
+        <h1>🎉 Fitur Foto Baru - Buku Tamu Digital</h1>
+        
+        <div class="feature-box">
+            <h2>✨ Fitur yang Ditambahkan</h2>
+            <ul style="text-align: left;">
+                <li><strong>Upload Foto untuk Tamu:</strong> Tamu bisa mengirim foto kenangan dari acara</li>
+                <li><strong>Preview Foto:</strong> Tamu bisa melihat preview foto sebelum mengirim</li>
+                <li><strong>Tampilan Foto untuk Admin/Pemilik:</strong> Bisa melihat foto yang dikirim tamu</li>
+                <li><strong>Modal Foto:</strong> Klik foto untuk melihat dalam ukuran besar</li>
+                <li><strong>Keamanan:</strong> Validasi format dan ukuran file</li>
+            </ul>
+        </div>
+
+        <div class="feature-box">
+            <h2>📱 Cara Menggunakan untuk Tamu</h2>
+            <div class="step">
+                <strong>1. Pilih Foto</strong><br>
+                Klik "Choose File" dan pilih foto dari galeri atau ambil foto langsung
+            </div>
+            <div class="step">
+                <strong>2. Preview Foto</strong><br>
+                Foto akan muncul sebagai preview sebelum dikirim
+            </div>
+            <div class="step">
+                <strong>3. Kirim Data</strong><br>
+                Klik "Kirim" untuk mengirim data beserta foto
+            </div>
+        </div>
+
+        <div class="feature-box">
+            <h2>👨‍💼 Cara Menggunakan untuk Admin/Pemilik</h2>
+            <div class="step">
+                <strong>1. Login</strong><br>
+                Masuk sebagai admin atau pemilik acara
+            </div>
+            <div class="step">
+                <strong>2. Lihat Daftar Tamu</strong><br>
+                Foto akan ditampilkan sebagai thumbnail di bawah data tamu
+            </div>
+            <div class="step">
+                <strong>3. Lihat Foto Besar</strong><br>
+                Klik foto untuk melihat dalam ukuran besar
+            </div>
+        </div>
+
+        <div class="feature-box">
+            <h2>🔧 Setup yang Diperlukan</h2>
+            <div class="step">
+                <strong>1. Update Database</strong><br>
+                Jalankan: <code>http://localhost/buku_tamu_digital/update_db.php</code>
+            </div>
+            <div class="step">
+                <strong>2. Pastikan Folder Uploads</strong><br>
+                Folder <code>uploads/</code> sudah dibuat dan memiliki permission yang tepat
+            </div>
+        </div>
+
+        <div class="feature-box">
+            <h2>📋 Spesifikasi Teknis</h2>
+            <ul style="text-align: left;">
+                <li><strong>Format yang didukung:</strong> JPG, JPEG, PNG, GIF</li>
+                <li><strong>Ukuran maksimal:</strong> 5MB</li>
+                <li><strong>Keamanan:</strong> Validasi ekstensi dan ukuran file</li>
+                <li><strong>Nama file:</strong> Di-generate secara unik</li>
+                <li><strong>Folder uploads:</strong> Dilindungi dengan .htaccess</li>
+            </ul>
+        </div>
+
+        <div class="feature-box">
+            <h2>🎨 Tampilan Baru</h2>
+            <p>Form tamu sekarang memiliki:</p>
+            <ul style="text-align: left;">
+                <li>Input file upload dengan styling yang menarik</li>
+                <li>Preview foto yang responsif</li>
+                <li>Pesan bantuan untuk tamu</li>
+                <li>Modal untuk melihat foto dalam ukuran besar</li>
+                <li>Thumbnail foto di daftar tamu</li>
+            </ul>
+        </div>
+
+        <div style="margin-top: 30px; padding: 20px; background: #e8f5e8; border-radius: 10px;">
+            <h3>🚀 Siap Digunakan!</h3>
+            <p>Fitur foto sudah siap digunakan. Tamu sekarang bisa mengirim foto kenangan dan admin/pemilik bisa melihatnya dengan mudah!</p>
+            <a href="index.html" style="display: inline-block; background: #ff80ab; color: white; padding: 15px 30px; text-decoration: none; border-radius: 25px; margin-top: 15px;">Kembali ke Aplikasi</a>
+        </div>
+    </div>
+</body>
+</html>
+
+
